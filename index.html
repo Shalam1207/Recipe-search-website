@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Search</title>
+    <meta name="description" content="Find delicious recipes by ingredients or keywords.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍳</text></svg>">
+</head>
+<body>
+    <header class="app-header">
+        <div class="container">
+            <h1>Recipe Search 🍳</h1>
+            <button id="theme-toggle" aria-label="Toggle Dark Mode">🌙</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="search-section">
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Search recipes (e.g., pasta, vegan)..." aria-label="Search recipes">
+                <button id="search-btn">Search</button>
+            </div>
+            
+            <div class="filters" aria-label="Search filters">
+                <select id="cuisine-filter" aria-label="Filter by Cuisine">
+                    <option value="">All Cuisines</option>
+                    <option value="Italian">Italian</option>
+                    <option value="Asian">Asian</option>
+                    <option value="American">American</option>
+                    <option value="Mexican">Mexican</option>
+                    <option value="Indian">Indian</option>
+                </select>
+                
+                <select id="diet-filter" aria-label="Filter by Diet">
+                    <option value="">All Diets</option>
+                    <!-- Note: DummyJSON might not have explicit diet tags for all, will filter client-side if needed -->
+                    <option value="Vegetarian">Vegetarian</option>
+                    <option value="Vegan">Vegan</option>
+                    <option value="Gluten-Free">Gluten-Free</option>
+                </select>
+
+                <select id="time-filter" aria-label="Filter by Preparation Time">
+                    <option value="">Any Time</option>
+                    <option value="15">Under 15 mins</option>
+                    <option value="30">Under 30 mins</option>
+                    <option value="60">Under 60 mins</option>
+                </select>
+            </div>
+
+            <div id="recent-searches" class="recent-searches">
+                <!-- Recent search chips will go here -->
+            </div>
+        </section>
+
+        <section id="recipe-grid" class="recipe-grid" aria-live="polite">
+            <!-- Welcome screen -->
+            <div id="welcome-screen" class="welcome-screen">
+                <div class="welcome-content">
+                    <h2 class="welcome-title">🍳 Discover Delicious Recipes</h2>
+                    <p class="welcome-subtitle">Search for your favorite dishes or explore our featured recipes below</p>
+                    
+                    <div class="featured-categories">
+                        <button class="category-btn" data-search="indian">🇮🇳 Indian</button>
+                        <button class="category-btn" data-search="dessert">🍰 Desserts</button>
+                        <button class="category-btn" data-search="quick">⚡ Quick Meals</button>
+                        <button class="category-btn" data-search="vegetarian">🥗 Vegetarian</button>
+                    </div>
+                    
+                    <div class="popular-searches">
+                        <p class="popular-title">Popular: </p>
+                        <span class="popular-tag" data-search="biryani">Biryani</span>
+                        <span class="popular-tag" data-search="pasta">Pasta</span>
+                        <span class="popular-tag" data-search="pizza">Pizza</span>
+                        <span class="popular-tag" data-search="samosa">Samosa</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Recipe Detail Modal -->
+    <div id="recipe-modal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="modal-title">
+        <div class="modal-content">
+            <button id="close-modal" class="close-btn" aria-label="Close modal">&times;</button>
+            <div id="modal-body">
+                <!-- Recipe details injected here -->
+            </div>
+        </div>
+    </div>
+
+    <footer class="app-footer">
+        <p>&copy; 2025 Recipe Search App</p>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(reg => console.log('SW registered'))
+                    .catch(err => console.log('SW registration failed', err));
+            });
+        }
+    </script>
+</body>
+</html>
